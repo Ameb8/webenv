@@ -40,7 +40,7 @@ export const FileProvider = ({ children }) => {
         if (!changes || changes.length === 0) return;
 
         try {
-            await csrfAxios.post(`/file-sys/files/${fileId}/apply-changes/`, {
+            await csrfAxios.post(`core/file-sys/files/${fileId}/apply-changes/`, {
                 changes,
             });
 
@@ -80,7 +80,7 @@ export const FileProvider = ({ children }) => {
 
     const addFileById = async (fileId) => {
         try {
-            const response = await csrfAxios.get(`/file-sys/files/${fileId}/`);
+            const response = await csrfAxios.get(`core/file-sys/files/${fileId}/`);
             const fullFile = {
                 ...response.data,
                 modified: false, // NEW: track if file has been changed

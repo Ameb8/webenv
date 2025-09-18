@@ -10,7 +10,7 @@ export default function RepoImport({ folderId }) {
     useEffect(() => {
         const fetchRepos = async () => {
             try {
-                const response = await csrfAxios.get('/git/repos/');
+                const response = await csrfAxios.get('core/git/repos/');
                 setRepos(response.data);
             } catch (err) {
                 console.error('Failed to load repos:', err);
@@ -26,7 +26,7 @@ export default function RepoImport({ folderId }) {
         if (!selectedRepoUrl) return;
 
         try {
-            await csrfAxios.post('/git/repos/', {
+            await csrfAxios.post('core/git/repos/', {
                 repo_url: selectedRepoUrl,
                 folder_id: folderId,
             });

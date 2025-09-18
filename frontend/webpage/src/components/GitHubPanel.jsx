@@ -13,7 +13,7 @@ function GitHubPanel() {
     const [importingRepoId, setImportingRepoId] = useState(null);
     const [showModal, setShowModal] = useState(false);
 
-    const [folderTree, setFolderTree] = useState([]); // ✅ local folder tree state
+    const [folderTree, setFolderTree] = useState([]); // local folder tree state
     const [folderLoading, setFolderLoading] = useState(false);
     const [selectedFolder, setSelectedFolder] = useState(null);
 
@@ -25,7 +25,7 @@ function GitHubPanel() {
             setLoading(true);
             setError(null);
             try {
-                const response = await csrfAxios.get(`/git/repos/`);
+                const response = await csrfAxios.get(`core/git/repos/`);
                 setRepos(response.data);
             } catch (err) {
                 setError('Failed to load repositories.');
@@ -42,7 +42,7 @@ function GitHubPanel() {
         if (folderTree.length === 0) {
             setFolderLoading(true);
             try {
-                const res = await csrfAxios.get('/file-sys/filesystem/');
+                const res = await csrfAxios.get('core/file-sys/filesystem/');
                 console.log("Fetched folder tree for GitHubPanel:", res.data); // DEBUG
                 setFolderTree(res.data);
             } catch (err) {
@@ -65,7 +65,7 @@ function GitHubPanel() {
         setImportingRepoId(selectedRepo.id);
 
         try {
-            const response = await csrfAxios.post(`/git/repos/`, {
+            const response = await csrfAxios.post(`core/git/repos/`, {
                 folder_id: folderId,
                 repo_url: selectedRepo.url,
             });

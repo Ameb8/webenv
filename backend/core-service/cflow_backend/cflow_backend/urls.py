@@ -27,5 +27,5 @@ urlpatterns = [
     path('core/accounts/', include('auth_app.urls')),
     path('core/api/auth/', include('dj_rest_auth.urls')),
     path('core/api/auth/registration/', include('dj_rest_auth.registration.urls')),
-    # path('api/auth/github/', include('allauth.socialaccount.providers.github.urls')),
+    path('api/auth/github/', include('allauth.socialaccount.providers.github.urls')),
 ]

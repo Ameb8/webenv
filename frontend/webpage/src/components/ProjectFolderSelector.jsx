@@ -13,7 +13,7 @@ function ProjectFolderSelector() {
     useEffect(() => {
         console.log("file-sys/filesystem called from ProjectFolderSelector.jsx") // DEBUG ***
 
-        csrfAxios.get('file-sys/filesystem/')
+        csrfAxios.get('core/file-sys/filesystem/')
             .then(res => {
                 console.log("file-sys/filesystem API response (ProjectFolderSelector):", res.data); // DEBUG *****
                 setFileTree(res.data);

@@ -14,7 +14,7 @@ function ProjectExplorer({ onSelectItem }) {
         console.log("file-sys/filesystem called from ProjectExplorer.jsx") // DEBUG *****
 
         if (rootFolderId !== null) {
-            csrfAxios.get(`file-sys/filesystem/${rootFolderId}/`)
+            csrfAxios.get(`core/file-sys/filesystem/${rootFolderId}/`)
                 .then(res => {
                     console.log("file-sys/filesystem API response (ProjectExplorer):", res.data); // DEBUG *****
                     setFileTree([res.data]);

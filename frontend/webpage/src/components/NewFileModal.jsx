@@ -39,7 +39,7 @@ export default function NewFileModal({ show, onHide, folderId, onFileCreated }) 
         };
 
         try {
-            const response = await csrfAxios.post('/file-sys/files/', payload);
+            const response = await csrfAxios.post('core/file-sys/files/', payload);
             if (onFileCreated) onFileCreated(response.data);
             onHide();
             setFileName('');

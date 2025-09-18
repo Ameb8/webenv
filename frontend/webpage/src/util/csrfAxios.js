@@ -2,7 +2,7 @@ import axios from 'axios';
 import Cookies from 'js-cookie';
 
 const csrfAxios = axios.create({
-    baseURL: 'http://localhost:8000',
+    baseURL: import.meta.env.VITE_SERVER_URL,
     withCredentials: true,
 });
 

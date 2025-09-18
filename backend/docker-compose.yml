@@ -33,11 +33,20 @@ services:
     volumes:
       - ./core-service/cflow_backend:/app
       - /var/run/docker.sock:/var/run/docker.sock
+    depends_on:
+      - core-db
     labels:
       - "traefik.enable=true"
-      - "traefik.http.routers.my-service.rule=PathPrefix(`/core`)"
+      - "traefik.http.routers.m                                                                                                                                                  y-service.rule=PathPrefix(`/core`)"
+      - "traefik.http.routers.core-static.rule=PathPrefix(`/static`)"
       - "traefik.http.services.my-service.loadbalancer.server.port=9000"
 
+  core-db:
+    image: mysql:8.0
+    env_file:
+      - ./core-service/cflow_backend/.env
+    volumes:
+      - core-db_data:/var/lib/mysql
 
-
-      
+volumes:
+  core-db_data:

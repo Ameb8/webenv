@@ -14,7 +14,7 @@ export const AuthProvider = ({ children }) => {
         // Check if the user is already logged in
         const fetchUser = async () => {
             try {
-                const res = await csrfAxios.get('/accounts/user/');
+                const res = await csrfAxios.get('core/accounts/user/');
                 setUser(res.data); // Get user info
             } catch (err) {
                 console.error("Error fetching user", err.response?.data || err.message);
@@ -27,7 +27,7 @@ export const AuthProvider = ({ children }) => {
     const login = async (username, password) => {
         try {
             const res = await csrfAxios.post(
-                '/api/login/',
+                'core/api/login/',
                 {username, password}
             );
             setUser(res.data);
@@ -48,7 +48,7 @@ export const AuthProvider = ({ children }) => {
     const handleGitHubCallback = async (code) => {
         try {
             // GitHub OAuth callback after successful login, exchange code for an access token
-            const res = await csrfAxios.post('/api/auth/github/callback/', { code });
+            const res = await csrfAxios.post('core/api/auth/github/callback/', { code });
             setUser(res.data);  // Assuming the response contains user data
         } catch (err) {
             console.error("GitHub callback failed", err.response?.data || err.message);
@@ -57,7 +57,8 @@ export const AuthProvider = ({ children }) => {
 
     const logout = async () => {
         try {
-            await csrfAxios.post('/api/auth/logout/');
+            console.log("Logout request received")
+            await csrfAxios.post('core/api/auth/logout/');
             setUser(null);
         } catch (err) {
             console.error("Logout failed", err.response?.data || err.message);
@@ -66,7 +67,7 @@ export const AuthProvider = ({ children }) => {
 
     const gitHubLogout = async () => {
         try {
-            await csrfAxios.post('/api/auth/logout/');
+            await csrfAxios.post('core/api/auth/logout/');
             setUser(null);
         } catch (err) {
             console.error("Logout failed", err.response?.data || err.message);
